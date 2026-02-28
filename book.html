@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاصيل الكتاب</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.book-header{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.book-header img{
+    width:250px;
+    border-radius:10px;
+}
+
+.book-info h1{
+    margin-top:0;
+}
+
+#book-description{
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.related{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.related a{
+    text-decoration:none;
+    color:inherit;
+    background:#f9f9f9;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.related a:hover{
+    transform:scale(1.05);
+}
+
+.related img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:#3498db;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="book-header">
+        <img id="book-img" src="">
+        <div class="book-info">
+            <h1 id="book-title"></h1>
+            <p><strong>المؤلف:</strong> <span id="book-author"></span></p>
+            <p><strong>سنة النشر:</strong> <span id="book-year"></span></p>
+            <p><strong>التصنيف:</strong> <span id="book-category"></span></p>
+        </div>
+    </div>
+
+    <p id="book-description"></p>
+
+    <h2>📚 كتب مشابهة</h2>
+    <div id="related-books" class="related"></div>
+
+    <a href="index.html" class="back">⬅ العودة للرئيسية</a>
+</div>
+
+<script>
+
+const books = {
+
+zikola:{
+title:"أرض زيكولا",
+author:"عمرو عبد الحميد",
+year:"2010",
+category:"فانتازيا",
+img:"ارض زيكولا.jfif",
+description:"رواية فانتازيا تدور حول عالم لا يتعامل بالمال بل بالذكاء."
+},
+
+ababiel:{
+title:"أبابيل",
+author:"أحمد آل حمدان",
+year:"2016",
+category:"فانتازيا",
+img:"ابابيل.jfif",
+description:"رواية تتناول صراع بين عالمين في إطار خيالي مشوق."
+},
+
+ahadelashar:{
+title:"الأحد عشر",
+author:"أحمد خالد توفيق",
+year:"2018",
+category:"رواية اجتماعية",
+img:"الاحد عشر.jfif",
+description:"رواية قصيرة تتناول فكرة اللعنة والغموض."
+},
+
+zelqet:{
+title:"ذيل القط",
+author:"غير محدد",
+year:"—",
+category:"أدب",
+img:"ذيل القط.jpeg",
+description:"رواية أدبية اجتماعية."
+},
+
+saraqalbi:{
+title:"سرق قلبي",
+author:"غير محدد",
+year:"—",
+category:"رومانسية",
+img:"سرق قلبي.jfif",
+description:"رواية رومانسية تدور حول قصة حب مليئة بالمشاعر."
+},
+
+lozmor:{
+title:"لوز مر",
+author:"سناء شعلان",
+year:"2014",
+category:"أدب اجتماعي",
+img:"لوز مر.jpeg",
+description:"رواية تعكس واقع المجتمع بنكهة درامية."
+},
+
+jazzrock:{
+title:"جاز وروك",
+author:"غير محدد",
+year:"—",
+category:"أدب معاصر",
+img:"جاز و روك.jpeg",
+description:"عمل أدبي بطابع مختلف يمزج بين الثقافة والموسيقى."
+},
+
+amarita:{
+title:"أماريتا",
+author:"عمرو عبد الحميد",
+year:"2016",
+category:"فانتازيا",
+img:"اماريتا.jfif",
+description:"الجزء الثاني من أرض زيكولا."
+},
+
+qanbala:{
+title:"قنبلة للاستخدام الشخصي",
+author:"محمود سالم",
+year:"—",
+category:"رواية",
+img:"قنبله للاستخدام الشخصي.jpeg",
+description:"عمل أدبي بطابع درامي مشوق."
+},
+
+antilee:{
+title:"انت لي",
+author:"منى المرشود",
+year:"2001",
+category:"رومانسية",
+img:"انت لي.jfif",
+description:"رواية رومانسية شهيرة في الأدب العربي."
+}
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const bookKey = params.get("book");
+
+if(books[bookKey]){
+
+const book = books[bookKey];
+
+document.getElementById("book-title").textContent = book.title;
+document.getElementById("book-author").textContent = book.author;
+document.getElementById("book-year").textContent = book.year;
+document.getElementById("book-category").textContent = book.category;
+document.getElementById("book-description").textContent = book.description;
+document.getElementById("book-img").src = book.img;
+
+const relatedContainer = document.getElementById("related-books");
+
+Object.keys(books).forEach(key=>{
+if(key !== bookKey && books[key].category === book.category){
+
+relatedContainer.innerHTML += `
+<a href="book.html?book=${key}">
+<img src="${books[key].img}">
+<p>${books[key].title}</p>
+</a>
+`;
+}
+});
+
+if(relatedContainer.innerHTML === ""){
+relatedContainer.innerHTML = "<p>لا توجد كتب مشابهة حالياً</p>";
+}
+
+}else{
+document.querySelector(".container").innerHTML="<h2>الكتاب غير موجود</h2>";
+}
+
+</script>
+
+</body>
+</html>
